@@ -1,0 +1,9 @@
+{
+  "name": "gtm-tool-finder-api",
+  "version": "1.0.0",
+  "description": "Free read-only JSON API over the public OneGTMLab GTM tool directory (Cloudflare Workers).",
+  "homepage": "https://www.onegtmlab.dev/tool-directory",
+  "license": "MIT",
+  "private": false,
+  "scripts": { "deploy": "wrangler deploy" }
+}
