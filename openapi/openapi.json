@@ -1,0 +1,339 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "GTM Tool Finder API",
+    "version": "1.0.0",
+    "description": "Free, read-only, key-less JSON API over the public [OneGTMLab GTM tool directory](https://www.onegtmlab.dev/tool-directory): API reviews of sales and marketing tools, head-to-head tool comparisons and plain-English GTM glossary terms. Every record carries the full page URL on onegtmlab.dev. No API key, no sign-up, no user data; CORS is open and responses are cached for an hour. Built and maintained by [OneGTMLab](https://www.onegtmlab.dev), a GTM engineering agency. Source: https://github.com/jaizendra-netizen/gtm-tool-finder-api (MIT).",
+    "contact": {
+      "name": "OneGTMLab",
+      "url": "https://www.onegtmlab.dev/tool-directory"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "externalDocs": {
+    "description": "OneGTMLab GTM tool directory (the data behind this API)",
+    "url": "https://www.onegtmlab.dev/tool-directory"
+  },
+  "security": [],
+  "servers": [
+    {
+      "url": "https://gtm-tool-finder-api.jaizendra.workers.dev",
+      "description": "Production (Cloudflare Worker)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Directory",
+      "description": "Search the directory and read single entries",
+      "externalDocs": {
+        "url": "https://www.onegtmlab.dev/tool-directory"
+      }
+    },
+    {
+      "name": "Categories",
+      "description": "The 12 tool categories with tool counts"
+    }
+  ],
+  "paths": {
+    "/tools": {
+      "get": {
+        "tags": [
+          "Directory"
+        ],
+        "summary": "Search the directory",
+        "operationId": "searchTools",
+        "description": "Returns entries whose name and description contain every word of q. Without q it lists everything, tools first. limit above 100 is capped at 100.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Words that must all appear in the name or description.",
+            "example": "enrichment"
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "tool",
+                "category",
+                "comparison",
+                "glossary"
+              ]
+            },
+            "description": "Restrict to one kind of entry.",
+            "example": "tool"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Category slug, for example crm or enrichment. Slugs come from GET /categories.",
+            "example": "crm"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching entries (an empty data array when nothing matches)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter, for example an unknown kind",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "kind must be one of tool, category, comparison, glossary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/{id}": {
+      "get": {
+        "tags": [
+          "Directory"
+        ],
+        "summary": "Get one entry",
+        "operationId": "getTool",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "attio",
+            "description": "Entry id as returned by /tools, for example attio, data-enrichment or ai-ark-vs-apollo."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The entry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Entry"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                },
+                "example": {
+                  "error": "not found",
+                  "id": "nope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "tags": [
+          "Categories"
+        ],
+        "summary": "List the tool categories",
+        "operationId": "listCategories",
+        "responses": {
+          "200": {
+            "description": "Categories with tool counts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Category"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "tags": [
+          "Directory"
+        ],
+        "summary": "This OpenAPI 3 document",
+        "operationId": "getOpenApi",
+        "responses": {
+          "200": {
+            "description": "The OpenAPI document served by the API itself",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Entry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "attio"
+          },
+          "name": {
+            "type": "string",
+            "example": "Attio"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "tool",
+              "category",
+              "comparison",
+              "glossary"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "nullable": true,
+            "description": "Category slug; null for comparisons and glossary terms.",
+            "example": "crm"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Full page on onegtmlab.dev",
+            "example": "https://www.onegtmlab.dev/tool-directory/crm/attio"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "Category": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "category-crm"
+          },
+          "slug": {
+            "type": "string",
+            "example": "crm"
+          },
+          "name": {
+            "type": "string",
+            "example": "CRM APIs"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "example": "https://www.onegtmlab.dev/tool-directory/crm"
+          },
+          "description": {
+            "type": "string"
+          },
+          "tool_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "SearchResult": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Entry"
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "NotFound": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
