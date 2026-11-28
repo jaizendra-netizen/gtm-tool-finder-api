@@ -1,0 +1,8 @@
+{
+  "name": "GTM Tool Finder API",
+  "description": "Free, read-only JSON API over the OneGTMLab GTM tool directory.",
+  "sidebar": [
+    { "title": "Overview", "href": "/" },
+    { "title": "Endpoints", "href": "/endpoints" }
+  ]
+}

@@ -1,0 +1,15 @@
+---
+title: Endpoints
+description: The four read-only endpoints of the GTM Tool Finder API.
+---
+
+# Endpoints
+
+| Method and path | What it returns |
+|---|---|
+| `GET /tools?q=&kind=&category=&limit=&offset=` | Search the directory. `kind` is one of tool, category, comparison, glossary. `limit` is 1 to 100 (default 20). Returns `total`, `limit`, `offset`, `data`. An unknown `kind` returns 400 with `{"error": ...}`. |
+| `GET /tools/{id}` | One entry, for example `/tools/attio` or `/tools/data-enrichment`. An unknown id returns 404 with `{"error": "not found", "id": ...}`. |
+| `GET /categories` | The 12 categories with `tool_count`. Returns `count` and `data`. |
+| `GET /openapi.json` | The OpenAPI 3 document. |
+
+The data is the public [OneGTMLab tool directory](https://www.onegtmlab.dev/tool-directory). Please keep requests to a few per second.

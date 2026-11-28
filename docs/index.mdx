@@ -1,0 +1,20 @@
+---
+title: GTM Tool Finder API
+description: Free, read-only, key-less JSON API over the public OneGTMLab GTM tool directory.
+---
+
+# GTM Tool Finder API
+
+A free, read-only JSON API over the public [OneGTMLab GTM tool directory](https://www.onegtmlab.dev/tool-directory): 66 sales and marketing tool API reviews, 99 head-to-head comparisons, 110 glossary terms and 12 categories. No API key, no sign-up, no user data. CORS is open and responses are cached for an hour.
+
+Base URL: `https://gtm-tool-finder-api.jaizendra.workers.dev`
+
+```bash
+curl "https://gtm-tool-finder-api.jaizendra.workers.dev/tools?q=enrichment&kind=tool&limit=3"
+```
+
+Every record has `id`, `name`, `kind`, `category`, `url` and `description`. The `url` is the full page on [onegtmlab.dev](https://www.onegtmlab.dev/tool-directory).
+
+The OpenAPI 3 document is served at `/openapi.json` and kept in this repository at `openapi/openapi.json`.
+
+Built and maintained by [OneGTMLab](https://www.onegtmlab.dev), a GTM engineering agency. MIT licence.
