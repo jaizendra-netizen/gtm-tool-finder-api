@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTM Tool Finder API | OneGTMLab</title>
+<meta name="description" content="Free read-only JSON API over the public OneGTMLab GTM tool directory. Cloudflare Workers, OpenAPI 3, no key.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">GTM Tool Finder API</h1>
+<p dir="auto">A free, read-only JSON API over the public <a href="https://www.onegtmlab.dev/tool-directory">OneGTMLab GTM tool directory</a>: API reviews for 66 sales and marketing tools (pricing, rate limits, keys, MCP support), 99 head-to-head comparisons, 110 plain-English glossary terms and 12 categories. No key, no sign-up, no user data. CORS is open. Runs on Cloudflare Workers.</p>
+<p dir="auto">Live: <a href="https://gtm-tool-finder-api.jaizendra.workers.dev">https://gtm-tool-finder-api.jaizendra.workers.dev</a> (docs page), spec at <code class="notranslate">/openapi.json</code>.</p>
+<h2 dir="auto">Endpoints</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Method and path</th>
+<th>What it returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">GET /tools?q=&amp;kind=&amp;category=&amp;limit=&amp;offset=</code></td>
+<td>Search. <code class="notranslate">kind</code> is <code class="notranslate">tool</code>, <code class="notranslate">category</code>, <code class="notranslate">comparison</code> or <code class="notranslate">glossary</code>. All words in <code class="notranslate">q</code> must appear in the name or description.</td>
+</tr>
+<tr>
+<td><code class="notranslate">GET /tools/{id}</code></td>
+<td>One entry, for example <code class="notranslate">/tools/attio</code>.</td>
+</tr>
+<tr>
+<td><code class="notranslate">GET /categories</code></td>
+<td>The 12 tool categories with tool counts.</td>
+</tr>
+<tr>
+<td><code class="notranslate">GET /openapi.json</code></td>
+<td>OpenAPI 3 spec.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">curl <span class="pl-s"><span class="pl-pds">"</span>https://gtm-tool-finder-api.jaizendra.workers.dev/tools?q=enrichment&amp;kind=tool&amp;limit=3<span class="pl-pds">"</span></span></pre></div>
+<p dir="auto">Each record: <code class="notranslate">id</code>, <code class="notranslate">name</code>, <code class="notranslate">kind</code>, <code class="notranslate">category</code>, <code class="notranslate">url</code> (the full page on onegtmlab.dev) and <code class="notranslate">description</code>. Responses are cached for an hour; please keep to a few requests per second.</p>
+<h2 dir="auto">Deploy your own</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">npm i -g wrangler
+wrangler deploy</pre></div>
+<p dir="auto"><code class="notranslate">src/data.js</code> is generated from <code class="notranslate">data.json</code>, the public directory index, which is also shipped in the <a href="https://github.com/jaizendra-netizen/gtm-tool-finder">gtm-tool-finder</a> package and the <a href="https://github.com/jaizendra-netizen/gtm-tool-finder-mcp">gtm-tool-finder-mcp</a> server.</p>
+<p dir="auto">Built by <a href="https://www.onegtmlab.dev">OneGTMLab</a>, a GTM engineering agency. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/gtm-tool-finder-api">github.com/jaizendra-netizen/gtm-tool-finder-api</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
